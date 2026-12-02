@@ -1,12 +1,203 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Applay65 - S.O.S. Auto</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B132B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="S.O.S. Auto" />
+  <title>S.O.S. Auto — Tu copiloto de seguridad vial en América</title>
+  <style>
+    :root {
+      --bg: #0B132B;
+      --card: #1C2541;
+      --accent: #E63946;
+      --accent-hover: #D62828;
+      --secondary: #3A86FF;
+      --text: #F8F9FA;
+      --muted: #ADB5BD;
+      --success: #2EC4B6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #070D1F 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 48px;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(230, 57, 70, 0.15);
+      color: #FF6B6B;
+      border: 1px solid rgba(230, 57, 70, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+    }
+    .siren-icon {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 16px;
+      background: radial-gradient(circle, #FF4D5A 0%, #B51724 100%);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      box-shadow: 0 10px 30px rgba(230, 57, 70, 0.45);
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin-bottom: 18px;
+      text-align: left;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-android {
+      background: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(230, 57, 70, 0.35);
+    }
+    .btn-android:hover { background: var(--accent-hover); }
+    .btn-ios {
+      background: var(--secondary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(58, 134, 255, 0.3);
+    }
+    .ios-steps {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .ios-steps strong { color: var(--text); }
+    .features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 22px 0 28px;
+      text-align: left;
+    }
+    .feat-item {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .feat-item span {
+      display: block;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 3px;
+    }
+    footer {
+      margin-top: auto;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    footer a {
+      color: #6EA8FE;
+      text-decoration: none;
+    }
+  </style>
 </head>
-<body style="font-family: sans-serif; text-align: center; padding: 40px;">
-  <h1>Applay65 - S.O.S. Auto</h1>
-  <p>Sitio oficial conectado con éxito.</p>
+<body>
+  <div class="container">
+    <div class="badge">PLATAFORMA OFICIAL • APPLAY65</div>
+    <div class="siren-icon">🚨</div>
+    <h1>S.O.S. Auto</h1>
+    <p class="subtitle">Tu copiloto de seguridad en todo el continente americano. Asistencia mecánica, alertas de emergencia en tiempo real y red comunitaria antirrobo.</p>
+
+    <div class="card">
+      <div class="card-title">🤖 Descarga para Android</div>
+      <p>Instala la aplicación oficial directamente en tu teléfono Android con alertas de voz, sirena de emergencia y mapa interactivo en tiempo real.</p>
+      <a class="btn btn-android" href="https://github.com/juanavalos65-arch/S.O.S.Auto5/releases/latest" target="_blank" rel="noopener">
+        Descargar APK Oficial (Android)
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🍎 Acceso Web App para iPhone</div>
+      <p>Usa S.O.S. Auto en iPhone desde Safari sin necesidad de App Store y agrégalo como ícono directo en tu pantalla de inicio.</p>
+      <a class="btn btn-ios" href="#instalar-iphone" onclick="alert('En Safari toca el botón Compartir (cuadro con flecha hacia arriba) y selecciona: Agregar a pantalla de inicio.'); return false;">
+        Cómo instalar en iPhone (Safari)
+      </a>
+      <div class="ios-steps" id="instalar-iphone">
+        <strong>Instalación rápida en 2 pasos:</strong><br />
+        1. Abre <strong>applay65.com</strong> en <strong>Safari</strong>.<br />
+        2. Toca el ícono <strong>Compartir (□↑)</strong> abajo y elige <strong>"Agregar a pantalla de inicio"</strong>.
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feat-item"><span>🚨 Emergencias</span>Accidente, Peligro y Robo de Auto con alerta inmediata.</div>
+      <div class="feat-item"><span>🔧 Aliados</span>Mecánicos, grúas y talleres cercanos sin comisiones.</div>
+      <div class="feat-item"><span>🛣️ Novedades</span>Reportes en vía, retenes y alertas de cámaras.</div>
+      <div class="feat-item"><span>🛡️ Protección</span>Control de SOAT, Tecnomecánica y múltiples conductores.</div>
+    </div>
+
+    <footer>
+      Desarrollado por <strong>Juan Guillermo Avalos Vallejo</strong><br />
+      Soporte y pauta comercial: <a href="mailto:soporte.applay65@gmail.com">soporte.applay65@gmail.com</a><br />
+      © 2026 Applay65 • Todos los derechos reservados
+    </footer>
+  </div>
 </body>
 </html>
