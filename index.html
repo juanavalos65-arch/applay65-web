@@ -1,1 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.O.S. Auto | Tu copiloto de seguridad en todo el continente americano</title>
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --accent: #dc3545;
+      --dark: #111827;
+      --light: #f8fafc;
+      --gray: #4b5563;
+      --border: #e5e7eb;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--light);
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    /* Cabecera y Hero con carretera arbolada */
+    header {
+      background: linear-gradient(rgba(15, 35, 24, 0.72), rgba(17, 24, 39, 0.85)),
+        url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      color: #ffffff;
+      padding: 2.2rem 1.25rem 2.8rem;
+      text-align: center;
+    }
+
+    .logo-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(6px);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #e5e7eb;
+      max-width: 600px;
+      margin: 0 auto 1.6rem;
+    }
+
+    /* Botones de descarga */
+    .download-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .btn-download {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.95rem 1.25rem;
+      border-radius: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-android {
+      background-color: var(--primary-light);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(25, 135, 84, 0.4);
+    }
+
+    .btn-android:active {
+      transform: scale(0.98);
+    }
+
+    .btn-iphone {
+      background-color: #ffffff;
+      color: var(--dark);
+      border: 1px solid #d1d5db;
+    }
+
+    .file-info {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 0.5rem;
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      text-align: center;
+    }
+
+    .section-desc {
+      text-align: center;
+      color: var(--gray);
+      font-size: 0.95rem;
+      margin-bottom: 1.4rem;
+    }
+
+    /* Cuadrícula de funciones */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .feature-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+      color: var(--dark);
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    /* Sección Aliados y Pauta */
+    .allies-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.25rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .categories-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .tag {
+      background: #ecfdf5;
+      color: var(--primary);
+      border: 1px solid #a7f3d0;
+      padding: 0.35rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .logos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .logo-slot {
+      border: 2px dashed #9ca3af;
+      border-radius: 10px;
+      padding: 1.25rem 0.75rem;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background-color: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 82px;
+    }
+
+    .contact-cta {
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .contact-cta a {
+      color: var(--primary-light);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Pie de página */
+    footer {
+      background-color: var(--dark);
+      color: #d1d5db;
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    footer p {
+      margin-bottom: 0.4rem;
+    }
+
+    footer a {
+      color: #6ee7b7;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-wrapper">
+      <div class="logo-icon">🚨🚗</div>
+      <span class="brand-name">S.O.S. AUTO</span>
+    </div>
+
+    <h1>Tu copiloto de seguridad en todo el continente americano</h1>
+    <p class="subtitle">
+      Asistencia vial inmediata, alertas de emergencia en tiempo real, reporte de vehículos robados, novedades en la vía y directorio de aliados automotrices cerca de ti.
+    </p>
+
+    <div class="download-group">
+      <a
+        href="https://github.com/juanavalos65-arch/applay65-descargas/releases/download/v1.0.0/app-release.apk"
+        class="btn-download btn-android"
+        download="SOS-Auto-v1.0.0.apk"
+      >
+        ⬇️ Descargar para Android (APK v1.0.0)
+      </a>
+
+      <a
+        href="#aliados"
+        class="btn-download btn-iphone"
+      >
+        🏢 Conoce nuestros Aliados y Pauta
+      </a>
+    </div>
+    <p class="file-info">Versión oficial 1.0.0 • Archivo verificable (51.7 MB)</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Protección y asistencia en cada kilómetro</h2>
+      <p class="section-desc">Herramientas diseñadas para responder en segundos ante cualquier imprevisto en carretera o ciudad.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <h3>🚨 Alertas de Emergencia</h3>
+          <p>Botones de respuesta rápida para varadas, accidentes, peligro en vía, robo de auto y asistencia de tránsito.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>🗺️ Mapa Interactivo en Vivo</h3>
+          <p>Visualiza novedades en la vía, cámaras de fotodetección, clínicas cercanas y aliados disponibles en tu ruta.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>📢 Red Comunitaria y Vehículos Robados</h3>
+          <p>Difusión inmediata de alertas en el banner superior para conductores cercanos, contactos de emergencia y autoridades.</p>
+        </div>
+
+        <div class="feature-card">
+          <h3>📅 Control de Documentos</h3>
+          <p>Recordatorios oportunos de vencimiento de SOAT, seguro y revisión técnico-mecánica por placa.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="aliados" class="allies-box">
+      <h2>¿Tienes un negocio del sector automotriz? ¡Pauta con nosotros!</h2>
+      <p class="section-desc">
+        Conecta directamente con conductores que necesitan tus servicios justo en el momento oportuno, sin intermediarios ni comisiones por servicio.
+      </p>
+
+      <div class="categories-list">
+        <span class="tag">Talleres</span>
+        <span class="tag">Grúas</span>
+        <span class="tag">Servitecas</span>
+        <span class="tag">Repuestos</span>
+        <span class="tag">Accesorios para vehículos</span>
+        <span class="tag">Asesoría legal</span>
+        <span class="tag">Llantas</span>
+        <span class="tag">Concesionarios</span>
+        <span class="tag">Seguros</span>
+        <span class="tag">Trámites vehiculares</span>
+      </div>
+
+      <div class="logos-grid">
+        <div class="logo-slot">Ponga el logo de su empresa aquí</div>
+        <div class="logo-slot">Ponga el logo de su empresa aquí</div>
+        <div class="logo-slot">Ponga el logo de su empresa aquí</div>
+        <div class="logo-slot">Ponga el logo de su empresa aquí</div>
+      </div>
+
+      <div class="contact-cta">
+        <p>Para información sobre planes de pauta y vinculación como aliado escríbenos a:</p>
+        <p><a href="mailto:soporte.applay65@gmail.com">soporte.applay65@gmail.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>S.O.S. Auto</strong> — Desarrollado por <strong>Juan Guillermo Avalos</strong></p>
+    <p>Contacto y soporte oficial: <a href="mailto:soporte.applay65@gmail.com">soporte.applay65@gmail.com</a></p>
+    <p>© 2026 Applay65. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
