@@ -1,1 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>S.O.S. Auto | Tu Copiloto de Seguridad Vial</title>
+  <meta name="description" content="Asistencia mecánica, alertas de emergencia en tiempo real y red comunitaria antirrobo en todo el continente americano." />
+  <link rel="icon" type="image/png" href="logo-sos-auto.png" />
+  <link rel="apple-touch-icon" href="logo-sos-auto.png" />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html, body {
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      color: #0F172A;
+    }
+
+    /* Fondo completo con fotografía de vehículos en vía arbolizada y degradado azul confianza */
+    .full-road-bg {
+      background:
+        linear-gradient(180deg,
+          rgba(12, 27, 58, 0.78) 0%,
+          rgba(29, 78, 216, 0.68) 38%,
+          rgba(241, 245, 249, 0.94) 62%,
+          rgba(226, 232, 240, 0.98) 100%
+        ),
+        url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85') center top/cover no-repeat;
+    }
+
+    .logo-shell {
+      background: linear-gradient(160deg, #0A1931 0%, #1E3A8A 100%);
+      box-shadow: 0 14px 30px -4px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(255, 255, 255, 0.65);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 30px -8px rgba(15, 23, 42, 0.18);
+    }
+
+    .btn-android {
+      background: linear-gradient(135deg, #F43F5E 0%, #DC2626 100%);
+      box-shadow: 0 8px 18px -4px rgba(220, 38, 38, 0.45);
+    }
+    .btn-android:active { transform: scale(0.98); }
+
+    .btn-ios {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      box-shadow: 0 8px 18px -4px rgba(29, 78, 216, 0.4);
+    }
+    .btn-ios:active { transform: scale(0.98); }
+
+    .ally-slot {
+      border: 1.5px dashed #3B82F6;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+      transition: all 0.2s ease;
+    }
+    .ally-slot:active {
+      transform: scale(0.97);
+      background: #DBEAFE;
+    }
+  </style>
+</head>
+<body class="full-road-bg flex flex-col justify-between max-w-md mx-auto px-3 py-2 antialiased select-none shadow-2xl">
+
+  <!-- 1. BARRA SUPERIOR -->
+  <header class="flex items-center justify-between text-white shrink-0">
+    <div class="flex items-center gap-1.5 bg-black/25 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/15">
+      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+      <span class="font-display font-extrabold text-xs tracking-wider">
+        S.O.S. <span class="text-amber-300">AUTO</span>
+      </span>
+    </div>
+    <span class="inline-flex items-center gap-1 text-[10px] font-semibold bg-emerald-500/25 backdrop-blur-md border border-emerald-300/40 text-emerald-100 px-2.5 py-1 rounded-full">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+      Plataforma Verificada
+    </span>
+  </header>
+
+  <!-- 2. LOGOTIPO OFICIAL PROTAGONISTA + TÍTULO -->
+  <section class="text-center text-white shrink-0">
+    <div class="mx-auto mb-1.5 rounded-3xl overflow-hidden logo-shell flex items-center justify-center" style="width:104px;height:104px;">
+      <img
+        src="logo-sos-auto.png"
+        alt="Logo S.O.S. Auto"
+        class="w-full h-full object-cover"
+        onerror="loadOfficialLogo(this)"
+      />
+    </div>
+    <h1 class="font-display text-xl font-extrabold tracking-tight leading-tight drop-shadow-md">
+      Tu copiloto de <span class="text-amber-300">seguridad vial</span>
+    </h1>
+    <p class="text-[11px] text-blue-50 font-medium leading-tight px-2 drop-shadow">
+      Asistencia mecánica, pánico y red antirrobo en toda América.
+    </p>
+  </section>
+
+  <!-- 3. TARJETA PRINCIPAL DE DESCARGA + BANDA VISUAL DE CONFIANZA -->
+  <main class="glass-card rounded-2xl p-2.5 shrink-0 space-y-2">
+
+    <!-- Banda visual fotográfica de confianza (Mecánica / Ruta segura / Auxilio) -->
+    <div class="grid grid-cols-3 gap-1.5">
+      <div class="relative h-14 rounded-xl overflow-hidden shadow-sm">
+        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=400&q=75" alt="Asistencia Mecánica" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent flex items-end p-1.5">
+          <span class="text-[9px] font-bold text-white leading-none">Auxilio Mecánico</span>
+        </div>
+      </div>
+      <div class="relative h-14 rounded-xl overflow-hidden shadow-sm">
+        <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=400&q=75" alt="Conducción Segura" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-blue-950/85 via-blue-950/25 to-transparent flex items-end p-1.5">
+          <span class="text-[9px] font-bold text-white leading-none">Alerta Antirrobo</span>
+        </div>
+      </div>
+      <div class="relative h-14 rounded-xl overflow-hidden shadow-sm">
+        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=400&q=75" alt="Respaldo en Ruta" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/25 to-transparent flex items-end p-1.5">
+          <span class="text-[9px] font-bold text-white leading-none">Ruta Protegida</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Android -->
+    <div class="bg-rose-50/95 border border-rose-200 rounded-xl p-2">
+      <div class="flex items-center justify-between mb-1">
+        <span class="font-display font-bold text-xs text-slate-900 flex items-center gap-1.5">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-rose-600"></i> Android
+        </span>
+        <button onclick="toggleModal('modal-android')" class="text-[10px] font-semibold text-rose-700 underline">
+          ¿Cómo instalar?
+        </button>
+      </div>
+      <a href="sos-auto.apk" download class="btn-android w-full py-2.5 px-3 rounded-lg font-bold text-white text-xs flex items-center justify-center gap-2">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span>Descargar APK Oficial (Android)</span>
+      </a>
+    </div>
+
+    <!-- iPhone -->
+    <div class="bg-blue-50/95 border border-blue-200 rounded-xl p-2">
+      <div class="flex items-center justify-between mb-1">
+        <span class="font-display font-bold text-xs text-slate-900 flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-3.5 h-3.5 text-blue-600"></i> iPhone (iOS)
+        </span>
+        <span class="text-[10px] font-semibold text-blue-700">Directo en Safari</span>
+      </div>
+      <button onclick="toggleModal('modal-ios')" class="btn-ios w-full py-2.5 px-3 rounded-lg font-bold text-white text-xs flex items-center justify-center gap-2">
+        <i data-lucide="plus-square" class="w-4 h-4"></i>
+        <span>Instalar en iPhone</span>
+      </button>
+    </div>
+
+    <!-- 4 Pilares -->
+    <div class="grid grid-cols-4 gap-1.5 text-center">
+      <div class="bg-slate-50 border border-slate-200 rounded-lg py-1 px-1">
+        <i data-lucide="siren" class="w-3.5 h-3.5 text-rose-600 mx-auto mb-0.5"></i>
+        <span class="block text-[9px] font-bold text-slate-700 leading-none">Pánico</span>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-lg py-1 px-1">
+        <i data-lucide="wrench" class="w-3.5 h-3.5 text-amber-600 mx-auto mb-0.5"></i>
+        <span class="block text-[9px] font-bold text-slate-700 leading-none">Me Varé</span>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-lg py-1 px-1">
+        <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-sky-600 mx-auto mb-0.5"></i>
+        <span class="block text-[9px] font-bold text-slate-700 leading-none">En Vía</span>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-lg py-1 px-1">
+        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600 mx-auto mb-0.5"></i>
+        <span class="block text-[9px] font-bold text-slate-700 leading-none">Tránsito</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- 4. VITRINA DE EMPRESAS ALIADAS -->
+  <section class="glass-card rounded-2xl p-2 shrink-0">
+    <div class="flex items-center justify-between mb-1 px-0.5">
+      <span class="font-display font-extrabold text-[10px] uppercase tracking-wider text-slate-800 flex items-center gap-1">
+        <i data-lucide="award" class="w-3.5 h-3.5 text-amber-500"></i> Empresas Aliadas
+      </span>
+      <span class="text-[9px] font-bold text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-full">
+        Espacios Disponibles
+      </span>
+    </div>
+
+    <div class="grid grid-cols-3 gap-1.5">
+      <a href="mailto:soporte.applay65@gmail.com?subject=Poner%20logo%20de%20mi%20empresa%20en%20S.O.S.%20Auto" class="ally-slot rounded-xl py-1.5 px-1 text-center flex flex-col items-center justify-center">
+        <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-blue-600 mb-0.5"></i>
+        <span class="text-[8.5px] font-bold text-slate-800 leading-tight">Ponga el logo de su empresa aquí</span>
+      </a>
+
+      <a href="mailto:soporte.applay65@gmail.com?subject=Poner%20logo%20de%20mi%20empresa%20en%20S.O.S.%20Auto" class="ally-slot rounded-xl py-1.5 px-1 text-center flex flex-col items-center justify-center">
+        <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-blue-600 mb-0.5"></i>
+        <span class="text-[8.5px] font-bold text-slate-800 leading-tight">Ponga el logo de su empresa aquí</span>
+      </a>
+
+      <a href="mailto:soporte.applay65@gmail.com?subject=Poner%20logo%20de%20mi%20empresa%20en%20S.O.S.%20Auto" class="ally-slot rounded-xl py-1.5 px-1 text-center flex flex-col items-center justify-center">
+        <i data-lucide="plus-circle" class="w-3.5 h-3.5 text-blue-600 mb-0.5"></i>
+        <span class="text-[8.5px] font-bold text-slate-800 leading-tight">Ponga el logo de su empresa aquí</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. BANNER DE SERVICIOS Y PIE DE PÁGINA -->
+  <footer class="shrink-0 space-y-1">
+    <div class="rounded-xl px-2.5 py-1.5 bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white flex items-center justify-between gap-2 shadow-md">
+      <div class="leading-tight">
+        <span class="text-[9.5px] font-extrabold text-amber-300 block">
+          ¿Tienes algún servicio para ofrecer?
+        </span>
+        <span class="text-[8.5px] text-blue-100 block leading-tight">
+          Talleres, grúas, servitecas, repuestos, accesorios para vehículos, asesoría legal, llantas, concesionarios, seguros, trámites vehiculares, etc.
+        </span>
+      </div>
+      <a href="mailto:soporte.applay65@gmail.com?subject=Ofrecer%20Servicios%20en%20S.O.S.%20Auto" class="px-2.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[10px] shrink-0 shadow">
+        Pautar
+      </a>
+    </div>
+
+    <div class="text-center text-[9.5px] text-slate-700 leading-tight">
+      Desarrollada por <strong class="text-slate-950">Juan Guillermo Avalos</strong> •
+      <a href="mailto:soporte.applay65@gmail.com" class="text-blue-700 font-bold">soporte.applay65@gmail.com</a>
+    </div>
+  </footer>
+
+  <!-- MODAL ANDROID -->
+  <div id="modal-android" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white max-w-xs w-full rounded-2xl p-4 relative shadow-2xl">
+      <button onclick="toggleModal('modal-android')" class="absolute top-3 right-3 text-slate-400">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="font-display font-bold text-sm text-slate-900 mb-2.5">Instalar en Android (3 pasos)</h3>
+      <ol class="space-y-2 text-xs text-slate-600 mb-4 list-decimal list-inside">
+        <li>Toca <strong class="text-slate-900">Descargar APK Oficial</strong>.</li>
+        <li>Ábrelo desde tus notificaciones o <strong class="text-slate-900">Descargas</strong>.</li>
+        <li>Activa <strong class="text-rose-600">"Permitir desde esta fuente"</strong> e instala.</li>
+      </ol>
+      <button onclick="toggleModal('modal-android')" class="w-full py-2 rounded-xl bg-blue-900 text-white font-bold text-xs">
+        Entendido
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL IPHONE -->
+  <div id="modal-ios" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white max-w-xs w-full rounded-2xl p-4 relative shadow-2xl">
+      <button onclick="toggleModal('modal-ios')" class="absolute top-3 right-3 text-slate-400">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 class="font-display font-bold text-sm text-slate-900 mb-2.5">Instalar en iPhone (Safari)</h3>
+      <ol class="space-y-2 text-xs text-slate-600 mb-4 list-decimal list-inside">
+        <li>Abre <strong class="text-blue-600">applay65.com</strong> en <strong class="text-slate-900">Safari</strong>.</li>
+        <li>Toca <strong class="text-slate-900">Compartir</strong> (cuadro con flecha arriba).</li>
+        <li>Elige <strong class="text-blue-600">"Agregar a pantalla de inicio"</strong>.</li>
+      </ol>
+      <button onclick="toggleModal('modal-ios')" class="w-full py-2 rounded-xl bg-blue-600 text-white font-bold text-xs">
+        ¡Listo!
+      </button>
+    </div>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    const logoSources = [
+      'https://raw.githubusercontent.com/juanavalos65-arch/S.O.S.Auto5/main/assets/icon/icon_sos.png',
+      'icon_sos.png',
+      'logo.png',
+      '134031.png',
+      '134031.jpg'
+    ];
+    let idx = 0;
+
+    function loadOfficialLogo(img) {
+      if (idx < logoSources.length) {
+        img.src = logoSources[idx++];
+      } else {
+        img.outerHTML = `
+          <svg viewBox="0 0 200 200" class="w-full h-full p-1.5" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="redDome" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF4D4D"/>
+                <stop offset="100%" stop-color="#B91C1C"/>
+              </linearGradient>
+              <linearGradient id="blueDome" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="100%" stop-color="#1D4ED8"/>
+              </linearGradient>
+            </defs>
+            <line x1="52" y1="54" x2="36" y2="42" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+            <line x1="74" y1="34" x2="66" y2="18" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+            <line x1="100" y1="26" x2="100" y2="10" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+            <line x1="126" y1="34" x2="134" y2="18" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+            <line x1="148" y1="54" x2="164" y2="42" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+            <path d="M62 112 V78 A38 38 0 0 1 100 40 V112 Z" fill="url(#redDome)"/>
+            <path d="M100 40 A38 38 0 0 1 138 78 V112 H100 Z" fill="url(#blueDome)"/>
+            <path d="M72 78 A28 28 0 0 1 94 52" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+            <rect x="52" y="110" width="96" height="14" rx="7" fill="#CBD5E1"/>
+            <polygon points="22,140 116,135 116,143" fill="#FBBF24"/>
+            <path d="M120 142 H178 C182 142 184 139 183 135 L178 131 L166 123 H140 L128 131 L120 134 Z" fill="#FBBF24"/>
+            <circle cx="134" cy="142" r="6" fill="#0F172A"/>
+            <circle cx="169" cy="142" r="6" fill="#0F172A"/>
+            <text x="100" y="178" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="0.5">
+              <tspan fill="#FFFFFF">S.O.S. </tspan>
+              <tspan fill="#FBBF24">AUTO</tspan>
+            </text>
+          </svg>
+        `;
+      }
+    }
+
+    function toggleModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.toggle('hidden');
+      modal.classList.toggle('flex');
+    }
+  </script>
+</body>
+</html>
